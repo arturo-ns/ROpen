@@ -8,11 +8,11 @@
         <version>3.5.7</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.acme.pc2</groupId>
-    <artifactId>pc2</artifactId>
+    <groupId>jp.co.aerosense.platform</groupId>
+    <artifactId>eb7344u20231e795</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>pc2</name>
-    <description>pc2</description>
+    <name>eb7344u20231e795</name>
+    <description>AeroSense Monitoring & Fleet Assignments API</description>
     <url/>
     <licenses>
         <license/>

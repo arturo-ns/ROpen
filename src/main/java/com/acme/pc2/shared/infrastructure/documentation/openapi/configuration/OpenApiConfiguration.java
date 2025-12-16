@@ -32,8 +32,8 @@ public class OpenApiConfiguration {
                         .license(new License().name("Apache 2.0")
                                 .url("https://springdoc.org")))
                 .externalDocs(new ExternalDocumentation()
-                        .description("Tu Plataforma wiki Documentation")
-                        .url("https://tu-documentacion.com/docs"));
+                        .description("AeroSense API Documentation")
+                        .url("https://aerosense.com/docs"));
 
         return openApi;
     }

@@ -24,7 +24,32 @@ public class SnakeCaseWithPluralizedTablePhysicalNamingStrategy implements Physi
 
     @Override
     public Identifier toPhysicalTableName(Identifier identifier, JdbcEnvironment jdbcEnvironment) {
-        return this.toSnakeCase(identifier);
+        String tableName = identifier.getText();
+        String pluralized = pluralize(tableName);
+        return this.toSnakeCase(Identifier.toIdentifier(pluralized));
+    }
+
+    private String pluralize(String word) {
+        if (word == null || word.isEmpty()) {
+            return word;
+        }
+        String lower = word.toLowerCase();
+        if (lower.endsWith("s") || lower.endsWith("x") || lower.endsWith("z") || 
+            lower.endsWith("ch") || lower.endsWith("sh")) {
+            return word + "es";
+        } else if (lower.endsWith("y") && !isVowel(lower.charAt(lower.length() - 2))) {
+            return word.substring(0, word.length() - 1) + "ies";
+        } else if (lower.endsWith("f")) {
+            return word.substring(0, word.length() - 1) + "ves";
+        } else if (lower.endsWith("fe")) {
+            return word.substring(0, word.length() - 2) + "ves";
+        } else {
+            return word + "s";
+        }
+    }
+
+    private boolean isVowel(char c) {
+        return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u';
     }
 
     @Override
